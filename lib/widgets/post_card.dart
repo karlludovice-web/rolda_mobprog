@@ -11,6 +11,8 @@ class NewsfeedCard extends StatelessWidget {
   final int? numOfComments;
   final int? numOfShares;
   final bool? hasImage;
+  final String? avatarImage;
+  final String? postImage;
 
   const NewsfeedCard({
     super.key,
@@ -21,6 +23,8 @@ class NewsfeedCard extends StatelessWidget {
     this.numOfComments,
     this.numOfShares,
     this.hasImage,
+    this.avatarImage,
+    this.postImage,
   });
 
   // Reusable Action Button
@@ -69,9 +73,12 @@ class NewsfeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String profileImage = userName == 'Steve Rogers'
-        ? 'assets/images/steverogers.jpg'
-        : 'assets/images/tonystark.jpg';
+    final String profileImage = avatarImage ?? switch (userName) {
+      'Steve Rogers' => 'assets/images/steverogers.jpg',
+      'Tony Stark' => 'assets/images/tonystark.jpg',
+      'Karl Rolda' => 'assets/images/profile.jpg',
+      _ => 'assets/images/profile.jpg',
+    };
 
     return Card(
       margin: EdgeInsets.symmetric(
@@ -166,7 +173,10 @@ class NewsfeedCard extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(10.r),
                 child: Image.asset(
-                  'assets/images/ironman.jpg',
+                  postImage ??
+                      (userName == 'Steve Rogers'
+                          ? 'assets/images/steverogers.jpg'
+                          : 'assets/images/ironman.jpg'),
                   width: double.infinity,
                   height: 200.h,
                   fit: BoxFit.cover,

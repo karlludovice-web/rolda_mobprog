@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:rolda_mobprog/widgets/notification_widget.dart';
+import 'package:rolda_mobprog/widgets/custom_info.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rolda_mobprog/constants.dart';
 
